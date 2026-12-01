@@ -5,11 +5,11 @@ namespace ker
     private:
         /* data */
     public:
-        unordered_set(/* args */);
+        unordered_set();
         ~unordered_set();
     };
     
-    unordered_set::unordered_set(/* args */)
+    unordered_set::unordered_set()
     {
     }
     

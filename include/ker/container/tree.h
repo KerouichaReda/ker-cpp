@@ -82,8 +82,7 @@ class tree {
     std::function<bool(data, data)> compare_ = [](data a, data b) { return a < b; };
 };
 template <class data>
-tree<data>::tree()
-    : header_(&header_) {
+tree<data>::tree() : header_(&header_) {
     header_.data_ = data{};
 };
 template <class data>
@@ -196,8 +195,9 @@ void tree<data>::pre_order(tree_node<data>* root) {
 
 template <class data>
 bool tree<data>::is_balanced_impl(tree_node<data>* root) {
-    return root == NIL ? true : is_balanced_impl(root->left_) && is_balanced_impl(root->right_) &&
-                                    std::abs(get_height(root->left_) - get_height(root->right_)) <= 1;
+    return root == NIL ? true
+                       : is_balanced_impl(root->left_) && is_balanced_impl(root->right_) &&
+                             std::abs(get_height(root->left_) - get_height(root->right_)) <= 1;
 }
 template <class data>
 bool tree<data>::is_balanced() {

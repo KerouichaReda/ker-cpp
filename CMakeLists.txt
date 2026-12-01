@@ -11,5 +11,8 @@ target_include_directories(
 
 target_compile_features(ker INTERFACE cxx_std_17)
 
-add_subdirectory(example)
-add_subdirectory(include)
+
+add_subdirectory(include/ker )
+
+add_subdirectory(test)
+

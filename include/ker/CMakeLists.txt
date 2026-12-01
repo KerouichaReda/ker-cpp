@@ -1,3 +1,5 @@
-add_library(ker_lib STATIC
 
-)
+
+#add_subdirectory(container)
+#add_subdirectory(memory)
+add_subdirectory(tokenizer)

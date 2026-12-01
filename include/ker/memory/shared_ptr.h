@@ -36,8 +36,8 @@ namespace memory {
 template <class T>
 class shared_ptr {
    public:
-    shared_ptr() : ptr_(nullptr), ref_count_(new uint32_t(0)){};
-    shared_ptr(T* _ptr) : ptr_(_ptr), ref_count_(new uint32_t(1)){};
+    shared_ptr() : ptr_(nullptr), ref_count_(new std::size_t(0)) {};
+    shared_ptr(T* _ptr) : ptr_(_ptr), ref_count_(new std::size_t(1)) {};
     ///* Copy Semantic
 
     /// copy constructor
