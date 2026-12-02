@@ -5,6 +5,7 @@ find_package(GTest CONFIG REQUIRED)
 
 set(TEST_SOURCE_FILE
   tokenizer/tokenizer_test.cc
+  memory/unique_ptr_test.cc
   main.cc
 )
 
