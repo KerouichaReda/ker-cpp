@@ -5,3 +5,4 @@ doc/
 *.ilk
 *.obj
 *.pdb
+local.cmake

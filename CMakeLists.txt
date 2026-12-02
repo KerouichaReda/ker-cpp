@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
 project(ker-cpp VERSION 0.0.1 LANGUAGES CXX)
 
+include(local.cmake)
+
 add_library(ker INTERFACE)
 add_library(ker::ker ALIAS ker)
 

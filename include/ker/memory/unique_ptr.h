@@ -35,9 +35,11 @@ namespace ker {
 namespace memory {
 template <class T>
 class unique_ptr {
-   public:
-    unique_ptr() : ptr_(nullptr) {}
-    unique_ptr(T* ptr) : ptr_(ptr) {}
+public:
+    unique_ptr() : ptr_(nullptr) {
+    }
+    unique_ptr(T* ptr) : ptr_(ptr) {
+    }
     unique_ptr(const unique_ptr&) = delete;
     unique_ptr& operator=(const unique_ptr&) = delete;
     unique_ptr(unique_ptr&& dyingObj) {
@@ -51,11 +53,17 @@ class unique_ptr {
         dyingObj.ptr_ = nullptr;
     }
 
-    T* operator->() { return this->ptr_; }
-    T& operator*() { return *(this->ptr_); }
-    ~unique_ptr() { clear(); }
+    T* operator->() {
+        return this->ptr_;
+    }
+    T& operator*() {
+        return *(this->ptr_);
+    }
+    ~unique_ptr() {
+        clear();
+    }
 
-   private:
+private:
     void clear() {
         if (ptr_ != nullptr) {
             delete ptr_;
@@ -65,9 +73,11 @@ class unique_ptr {
 };
 template <class T>
 class unique_ptr<T[]> {
-   public:
-    unique_ptr() : ptr_(nullptr) {}
-    unique_ptr(T* ptr) : ptr_(ptr) {}
+public:
+    unique_ptr() : ptr_(nullptr) {
+    }
+    unique_ptr(T* ptr) : ptr_(ptr) {
+    }
     unique_ptr(const unique_ptr&) = delete;
     unique_ptr& operator=(const unique_ptr&) = delete;
     unique_ptr(unique_ptr&& dyingObj) {
@@ -81,12 +91,20 @@ class unique_ptr<T[]> {
         dyingObj.ptr_ = nullptr;
     }
 
-    T* operator->() { return this->ptr_; }
-    T& operator*() { return *(this->ptr_); }
-    T& operator[](std::size_t index) { return this->ptr_[index]; }
-    ~unique_ptr() { clear(); }
+    T* operator->() {
+        return this->ptr_;
+    }
+    T& operator*() {
+        return *(this->ptr_);
+    }
+    T& operator[](std::size_t index) {
+        return this->ptr_[index];
+    }
+    ~unique_ptr() {
+        clear();
+    }
 
-   private:
+private:
     void clear() {
         if (ptr_ != nullptr) {
             delete ptr_[];
@@ -95,6 +113,6 @@ class unique_ptr<T[]> {
     T* ptr_ = nullptr;
 };
 }
-}  ///< end namespace ker
+}
 
 #endif  // KER_MEMORY_UNIQUE_PTR_H
