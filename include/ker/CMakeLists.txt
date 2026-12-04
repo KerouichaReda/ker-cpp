@@ -1,5 +1,5 @@
 
 
 #add_subdirectory(container)
-#add_subdirectory(memory)
-add_subdirectory(tokenizer)
+add_subdirectory(memory)
+add_subdirectory(tokens)

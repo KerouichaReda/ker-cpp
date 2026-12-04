@@ -35,7 +35,7 @@ namespace ker {
 namespace memory {
 template <class T>
 class shared_ptr {
-   public:
+public:
     shared_ptr() : ptr_(nullptr), ref_count_(new std::size_t(0)) {};
     shared_ptr(T* _ptr) : ptr_(_ptr), ref_count_(new std::size_t(1)) {};
     ///* Copy Semantic
@@ -78,15 +78,21 @@ class shared_ptr {
         dying_obj.ptr_ = dying_obj.ref_count_ = nullptr;
     }
 
-    T* operator->() const { return this->ptr_; }
-    T& operator*() const { return this->ptr_; }
+    T* operator->() const {
+        return this->ptr_;
+    }
+    T& operator*() const {
+        return this->ptr_;
+    }
 
     uint32_t use_count() const {
         return *ref_count_;  // *this->ref_count
     }
-    T* get() const { return this->ptr_; }
+    T* get() const {
+        return this->ptr_;
+    }
 
-   private:
+private:
     void decrease_reference() {
         (*ref_count)--;
         if (*ref_count == 0) {
@@ -104,7 +110,7 @@ template <class T, class... A>
 shared_ptr<T> make_shared(A&&... arg) {
     return shared_ptr<T>(new T(std::forward<A>(arg...)); // this defintion is not the correct one and need to be improved
 }
-}
+}  // namespace memory
 }  // end namespace ker
 
 #endif  // KER_MEMORY_SHARED_PTR_H

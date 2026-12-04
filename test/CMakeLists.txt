@@ -4,7 +4,7 @@ cmake_minimum_required(VERSION 3.14.0)
 find_package(GTest CONFIG REQUIRED)
 
 set(TEST_SOURCE_FILE
-  tokenizer/tokenizer_test.cc
+  tokens/tokenizer_test.cc
   memory/unique_ptr_test.cc
   main.cc
 )

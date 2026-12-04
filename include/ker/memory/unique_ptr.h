@@ -27,7 +27,8 @@
 /// SOFTWARE.
 ///
 /// https://medium.com/@karankakwani/c-smart-pointers-and-how-to-write-your-own-c0adcbdce04f
-// https://archive.is/20211025041014/https://medium.com/swlh/c-smart-pointers-and-how-to-write-your-own-c0adcbdce04f
+/// https://archive.is/20211025041014/https://medium.com/swlh/c-smart-pointers-and-how-to-write-your-own-c0adcbdce04f
+/// https://eel.is/c++draft/unique.ptr
 
 #ifndef KER_MEMORY_UNIQUE_PTR_H
 #define KER_MEMORY_UNIQUE_PTR_H
@@ -112,7 +113,7 @@ private:
     }
     T* ptr_ = nullptr;
 };
-}
-}
+}  // namespace memory
+}  // namespace ker
 
 #endif  // KER_MEMORY_UNIQUE_PTR_H
