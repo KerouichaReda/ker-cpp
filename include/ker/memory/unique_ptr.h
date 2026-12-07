@@ -3,7 +3,7 @@
 /// @section LICENSE
 /// MIT License
 ///
-/// Copyright (c) 2024 Reda Kerouicha <kerouicha_reda@outlook.com>
+/// Copyright (c) 2026 Reda Kerouicha <kerouicha_reda@outlook.com>
 ///
 /// Permission is hereby granted, free of charge, to any person obtaining a copy
 /// of this software and associated documentation files (the "Software"), to
@@ -32,9 +32,33 @@
 
 #ifndef KER_MEMORY_UNIQUE_PTR_H
 #define KER_MEMORY_UNIQUE_PTR_H
+#include <memory>
 namespace ker {
 namespace memory {
+
 template <class T>
+struct default_delete {
+    default_delete() noexcept = default;
+    template <class U>
+    default_delete(const default_delete<U>& other) {
+    }
+    void operator()(T* ptr) const {
+        delete ptr;
+    }
+};
+
+template <class T>
+struct default_delete<T[]> {
+    default_delete() noexcept = default;
+    template <class U>
+    default_delete(const default_delete<U>& other) {
+    }
+    void operator()(T* ptr) const {
+        delete[] ptr;
+    }
+};
+
+template <class T, class D = ker::memory::default_delete<T>>
 class unique_ptr {
 public:
     unique_ptr() : ptr_(nullptr) {
