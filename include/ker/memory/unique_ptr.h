@@ -45,10 +45,12 @@ public:
     using pointer = T*;
     using reference = T&;
     using element_type = T;
-    using delete_type = D;
+    using deleter_type = D;
     unique_ptr() : ptr_(nullptr) {
     }
     unique_ptr(pointer ptr) : ptr_(ptr) {
+    }
+    unique_ptr(std::nullptr_t) {
     }
     unique_ptr(const unique_ptr&) = delete;
     unique_ptr& operator=(const unique_ptr&) = delete;
@@ -61,8 +63,24 @@ public:
     unique_ptr& operator=(unique_ptr&& other) {
         clear();
         this->ptr_ = other.ptr_;
-        this->deleter_ = other.deleter_;
-        other.ptr_ = nullptr;
+        this->deleter_ = std::move(other.deleter_);
+        other.release();
+        return *this;
+    }
+    deleter_type& get_deleter() {
+        return deleter_;
+    }
+    pointer get() {
+        return ptr_;
+    }
+
+    void release() {
+        clear();
+    }
+    void reset(pointer ptr = poiner()) {
+        pointer old = ptr_;
+        ptr_ = ptr;
+        if (old) deleter_(old);
     }
 
     pointer operator->() {
@@ -70,6 +88,9 @@ public:
     }
     reference operator*() {
         return *(this->ptr_);
+    }
+    explicit operator bool() const noexcept {
+        return ptr_ != nullptr;
     }
     ~unique_ptr() {
         clear();
@@ -79,10 +100,11 @@ private:
     void clear() {
         if (ptr_ != nullptr) {
             deleter_(ptr_);
+            ptr_ = nullptr;
         }
     }
-    pointer ptr_ = nullptr;
-    delete_type deleter_{};
+    pointer ptr_{nullptr};
+    deleter_type deleter_{};
 };
 
 template <class T, class D>
@@ -91,7 +113,7 @@ public:
     using pointer = T*;
     using reference = T&;
     using element_type = T;
-    using delete_type = D;
+    using deleter_type = D;
     unique_ptr() : ptr_(nullptr) {
     }
     unique_ptr(pointer ptr) : ptr_(ptr) {
@@ -101,7 +123,7 @@ public:
     unique_ptr(unique_ptr&& other) {
         this->ptr_ = other.ptr_;
         this->deleter_ = other.deleter_;
-        dyingObj.ptr_ = nullptr;
+        other.ptr_ = nullptr;
     }
 
     unique_ptr& operator=(unique_ptr&& other) {
@@ -109,13 +131,6 @@ public:
         this->ptr_ = other.ptr_;
         this->deleter_ = other.deleter_;
         other.ptr_ = nullptr;
-    }
-
-    pointer operator->() {
-        return this->ptr_;
-    }
-    reference operator*() {
-        return *(this->ptr_);
     }
     reference operator[](std::size_t index) {
         return this->ptr_[index];
@@ -131,8 +146,13 @@ private:
         }
     }
     pointer ptr_ = nullptr;
-    delete_type deleter_{};
+    deleter_type deleter_{};
 };
+template <class T, class... A>
+ker::memory::unique_ptr<T> make_unique(A&&... arg) {
+    return ker::memory::unique_ptr<T>(new T(std::forward<A>(arg...)), u);
+}
+
 }  // namespace memory
 }  // namespace ker
 
