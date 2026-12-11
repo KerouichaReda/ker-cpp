@@ -2,7 +2,10 @@
 
 namespace ker {
 namespace memory {
+struct Resource {
+    int member_{};
 
+};
 
 
 }

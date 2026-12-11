@@ -32,56 +32,43 @@
 
 #ifndef KER_MEMORY_UNIQUE_PTR_H
 #define KER_MEMORY_UNIQUE_PTR_H
-#include <memory>
+
+#include <cstddef>
+
+#include "default_delete.h"
 namespace ker {
 namespace memory {
-
-template <class T>
-struct default_delete {
-    default_delete() noexcept = default;
-    template <class U>
-    default_delete(const default_delete<U>& other) {
-    }
-    void operator()(T* ptr) const {
-        delete ptr;
-    }
-};
-
-template <class T>
-struct default_delete<T[]> {
-    default_delete() noexcept = default;
-    template <class U>
-    default_delete(const default_delete<U>& other) {
-    }
-    void operator()(T* ptr) const {
-        delete[] ptr;
-    }
-};
 
 template <class T, class D = ker::memory::default_delete<T>>
 class unique_ptr {
 public:
+    using pointer = T*;
+    using reference = T&;
+    using element_type = T;
+    using delete_type = D;
     unique_ptr() : ptr_(nullptr) {
     }
-    unique_ptr(T* ptr) : ptr_(ptr) {
+    unique_ptr(pointer ptr) : ptr_(ptr) {
     }
     unique_ptr(const unique_ptr&) = delete;
     unique_ptr& operator=(const unique_ptr&) = delete;
-    unique_ptr(unique_ptr&& dyingObj) {
-        this->ptr_ = dyingObj.ptr_;
-        dyingObj.ptr_ = nullptr;
+    unique_ptr(unique_ptr&& other) {
+        this->ptr_ = other.ptr_;
+        this->deleter_ = other.deleter_;
+        other.ptr_ = nullptr;
     }
 
-    unique_ptr& operator=(unique_ptr&& dyingObj) {
+    unique_ptr& operator=(unique_ptr&& other) {
         clear();
-        this->ptr_ = dyingObj.ptr_;
-        dyingObj.ptr_ = nullptr;
+        this->ptr_ = other.ptr_;
+        this->deleter_ = other.deleter_;
+        other.ptr_ = nullptr;
     }
 
-    T* operator->() {
+    pointer operator->() {
         return this->ptr_;
     }
-    T& operator*() {
+    reference operator*() {
         return *(this->ptr_);
     }
     ~unique_ptr() {
@@ -91,38 +78,46 @@ public:
 private:
     void clear() {
         if (ptr_ != nullptr) {
-            delete ptr_;
+            deleter_(ptr_);
         }
     }
-    T* ptr_ = nullptr;
+    pointer ptr_ = nullptr;
+    delete_type deleter_{};
 };
-template <class T>
-class unique_ptr<T[]> {
+
+template <class T, class D>
+class unique_ptr<T[], D> {
 public:
+    using pointer = T*;
+    using reference = T&;
+    using element_type = T;
+    using delete_type = D;
     unique_ptr() : ptr_(nullptr) {
     }
-    unique_ptr(T* ptr) : ptr_(ptr) {
+    unique_ptr(pointer ptr) : ptr_(ptr) {
     }
     unique_ptr(const unique_ptr&) = delete;
     unique_ptr& operator=(const unique_ptr&) = delete;
-    unique_ptr(unique_ptr&& dyingObj) {
-        this->ptr_ = dyingObj.ptr_;
+    unique_ptr(unique_ptr&& other) {
+        this->ptr_ = other.ptr_;
+        this->deleter_ = other.deleter_;
         dyingObj.ptr_ = nullptr;
     }
 
-    unique_ptr& operator=(unique_ptr&& dyingObj) {
+    unique_ptr& operator=(unique_ptr&& other) {
         clear();
-        this->ptr_ = dyingObj.ptr_;
-        dyingObj.ptr_ = nullptr;
+        this->ptr_ = other.ptr_;
+        this->deleter_ = other.deleter_;
+        other.ptr_ = nullptr;
     }
 
-    T* operator->() {
+    pointer operator->() {
         return this->ptr_;
     }
-    T& operator*() {
+    reference operator*() {
         return *(this->ptr_);
     }
-    T& operator[](std::size_t index) {
+    reference operator[](std::size_t index) {
         return this->ptr_[index];
     }
     ~unique_ptr() {
@@ -132,10 +127,11 @@ public:
 private:
     void clear() {
         if (ptr_ != nullptr) {
-            delete ptr_[];
+            deleter_(ptr_);
         }
     }
-    T* ptr_ = nullptr;
+    pointer ptr_ = nullptr;
+    delete_type deleter_{};
 };
 }  // namespace memory
 }  // namespace ker
